@@ -1,0 +1,263 @@
+:root {
+  --ink: #20251f;
+  --muted: #69736a;
+  --green: #28734d;
+  --green-dark: #1e593b;
+  --cream: #f7f8f3;
+  --white: #ffffff;
+  --line: #e5e9e1;
+  --shadow: 0 12px 32px rgba(32, 50, 38, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.hero {
+  padding: 76px 20px 68px;
+  color: var(--white);
+  background:
+    linear-gradient(115deg, rgba(18, 53, 36, 0.96), rgba(40, 115, 77, 0.88)),
+    url("https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg") center/cover;
+}
+
+.hero-content {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #b8e0c5;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 6vw, 4.4rem);
+  line-height: 1.08;
+}
+
+h1 span {
+  color: #c5edce;
+}
+
+.intro {
+  max-width: 570px;
+  margin: 18px auto 28px;
+  color: #e2eee5;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 0;
+  outline: none;
+  color: var(--ink);
+  font-size: 1rem;
+  background: transparent;
+}
+
+.search-form button {
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--white);
+  background: var(--green);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.search-form button:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+.search-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.hint {
+  margin: 13px 0 0;
+  color: #d5e8da;
+  font-size: 0.85rem;
+}
+
+.container {
+  width: min(1120px, calc(100% - 40px));
+  min-height: 390px;
+  margin: 0 auto;
+  padding: 52px 0 70px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-heading .eyebrow {
+  color: var(--green);
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 4vw, 2.2rem);
+}
+
+.result-count {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--white);
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.meal-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.meal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px rgba(32, 50, 38, 0.14);
+}
+
+.meal-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e9eee8;
+}
+
+.meal-info {
+  padding: 17px;
+}
+
+.meal-info h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.meal-meta {
+  margin: 0 0 15px;
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+
+.meal-link {
+  display: inline-block;
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.meal-link:hover {
+  color: var(--green-dark);
+  text-decoration: underline;
+}
+
+.message {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  color: #435448;
+  background: #eaf3eb;
+  line-height: 1.5;
+}
+
+.message:empty {
+  display: none;
+}
+
+.message.error {
+  color: #8a2f2f;
+  background: #faeaea;
+}
+
+footer {
+  padding: 23px 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+footer a {
+  color: var(--green);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding: 58px 16px 50px;
+  }
+
+  .search-form {
+    flex-direction: column;
+    padding: 9px;
+  }
+
+  .search-form button {
+    width: 100%;
+  }
+
+  .container {
+    width: min(100% - 28px, 1120px);
+    padding-top: 38px;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .meal-grid {
+    grid-template-columns: 1fr;
+  }
+}

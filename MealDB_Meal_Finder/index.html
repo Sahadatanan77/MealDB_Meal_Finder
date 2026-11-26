@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Finder | TheMealDB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">THE MEALDB RECIPE EXPLORER</p>
+      <h1>Find your next <span>favorite meal.</span></h1>
+      <p class="intro">Search for a meal by name and discover recipes from around the world.</p>
+      <form id="searchForm" class="search-form">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Try chicken, pasta, curry..."
+          aria-label="Search meals"
+          required
+        >
+        <button type="submit" id="searchButton">Search meals</button>
+      </form>
+      <p class="hint">Showing up to 5 matching meals</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">RECIPE COLLECTION</p>
+        <h2 id="resultsTitle">Popular meals</h2>
+      </div>
+      <span id="resultCount" class="result-count">5 results max</span>
+    </div>
+
+    <div id="message" class="message" role="status">
+      Loading some meal ideas...
+    </div>
+    <section id="mealResults" class="meal-grid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <p>Recipe data and images provided by <a href="https://www.themealdb.com/" target="_blank" rel="noopener">TheMealDB</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
